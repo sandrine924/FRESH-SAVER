@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fresh Save - Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #e8f5e9; margin: 20px; }
+        .form-box { max-width: 480px; margin: 0 auto; background: white; padding: 20px; border-radius: 5px; }
+        .group { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+        input[type="text"], input[type="email"], select { width: 100%; padding: 7px; box-sizing: border-box; }
+        fieldset { border: 1px solid #2e7d32; border-radius: 4px; margin-top: 12px; padding: 12px; }
+        legend { color: #2e7d32; font-weight: bold; }
+        .btn { background: #2e7d32; color: white; border: none; padding: 10px; width: 100%; font-size: 15px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="form-box">
+    <p style="text-align: right; margin: 0;"><a href="PASSWORD.HTML" style="color: #2e7d32; font-size: 12px; text-decoration: none; font-weight:bold;">Open Admin Panel &rarr;</a></p>
+    <h2 style="text-align:center; color:#1b5e20; margin-top:0;">User Registration</h2>
+    <form action="/submit" method="POST">
+        <div class="group">
+            <label>Full Name:</label>
+            <input type="text" name="fullname" pattern="^[A-Za-z\s]+$" title="Letters and spaces only" required>
+        </div>
+        <div class="group">
+            <label>Email Address:</label>
+            <input type="email" name="email" required>
+        </div>
+        <div class="group">
+            <label>Phone Number (MoMo):</label>
+            <input type="text" name="phone" pattern="[0-9]+" title="Numbers only" required>
+        </div>
+        <div class="group">
+            <label>Gender:</label>
+            <input type="radio" name="gender" value="male" id="gm" required> <label style="display:inline; font-weight:normal;" for="gm">Male</label> &nbsp;&nbsp;
+            <input type="radio" name="gender" value="female" id="gf"> <label style="display:inline; font-weight:normal;" for="gf">Female</label>
+        </div>
+        <div class="group">
+            <label>Primary Market Hub:</label>
+            <select name="market">
+                <option value="inyange">Inyange</option>
+                <option value="adma">Adma</option>
+                <option value="nice">Nice</option>
+                <option value="stelrwa">Stelrwa</option>
+                <option value="kigali_meat">Kigali Meat</option>
+            </select>
+        </div>
+        <fieldset>
+            <legend>For Consumers Only</legend>
+            <div class="group"><label>Household Size:</label><input type="text" name="household_size" placeholder="Number of people"></div>
+            <div class="group"><label>Dietary Preferences:</label><input type="text" name="dietary" placeholder="e.g. Vegetarian"></div>
+        </fieldset>
+        <fieldset>
+            <legend>For Food Producers Only</legend>
+            <div class="group"><label>Farm / Business Name:</label><input type="text" name="business_name"></div>
+            <div class="group">
+                <label>Supply Capacity:</label>
+                <select name="capacity">
+                    <option value="">-- Select Scale --</option>
+                    <option value="small">Small Scale (Under 50kg/wk)</option>
+                    <option value="medium">Medium Scale (50-200kg/wk)</option>
+                    <option value="large">Large Scale (Over 200kg/wk)</option>
+                </select>
+            </div>
+        </fieldset>
+        <button type="submit" class="btn">Register Account</button>
+    </form>
+</div>
+</body>
+</html>

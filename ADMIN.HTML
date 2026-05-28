@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fresh Save - Admin Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #e8f5e9; margin: 20px; }
+        .panel { max-width: 700px; margin: 0 auto; background: white; padding: 20px; border-radius: 5px; }
+        .grid { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 8px; margin-bottom: 15px; }
+        .card { display: table-cell; background: #f1f8e9; border: 1px solid #c8e6c9; padding: 10px; text-align: center; }
+        .num { font-size: 20px; font-weight: bold; color: #2e7d32; }
+        .lbl { font-size: 10px; color: #555; text-transform: uppercase; font-weight: bold; }
+        h3 { color: #2e7d32; font-size: 14px; margin: 15px 0 5px 0; border-bottom: 1px dashed #ccc; padding-bottom: 3px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 5px; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f5f5f5; }
+    </style>
+</head>
+<body>
+<div class="panel">
+    <a href="FORM-PAGE2.html" style="color:#2e7d32; text-decoration:none; font-weight:bold; font-size:13px;">&larr; Return to Form</a>
+    <h2 style="color:#1b5e20; margin: 10px 0 2px 0;">Platform Metrics Dashboard</h2>
+    <p style="color:#666; font-size:12px; margin:0 0 15px 0;">System Overview Panel</p>
+
+    <h3>User Demographics</h3>
+    <div class="grid">
+        <div class="card"><div class="lbl">Total Users</div><div class="num">148</div></div>
+        <div class="card"><div class="lbl">Males</div><div class="num">62</div></div>
+        <div class="card"><div class="lbl">Females</div><div class="num">86</div></div>
+        <div class="card"><div class="lbl">Consumers</div><div class="num">95</div></div>
+        <div class="card"><div class="lbl">Producers</div><div class="num">53</div></div>
+    </div>
+
+    <h3>Marketplace Operations</h3>
+    <div class="grid">
+        <div class="card"><div class="lbl">Active Listings</div><div class="num">34</div></div>
+        <div class="card" style="background:#fff3e0;"><div class="lbl">Food Saved (KG)</div><div class="num" style="color:#e65100;">1,240</div></div>
+        <div class="card"><div class="lbl">MoMo Volume</div><div class="num">420K</div></div>
+        <div class="card"><div class="lbl">Pending Claims</div><div class="num">8</div></div>
+    </div>
+
+    <h3>Hub Performance</h3>
+    <table>
+        <tr><th>Market Hub</th><th>Active Suppliers</th><th>Items Listed</th><th>Total Saved</th></tr>
+        <tr><td><b>Inyange</b></td><td>12</td><td>9 items</td><td>340 kg</td></tr>
+        <tr><td><b>Adma</b></td><td>15</td><td>14 items</td><td>410 kg</td></tr>
+        <tr><td><b>Nice</b></td><td>8</td><td>4 items</td><td>180 kg</td></tr>
+        <tr><td><b>Stelrwa</b></td><td>11</td><td>7 items</td><td>220 kg</td></tr>
+        <tr><td><b>Kigali Meat</b></td><td>7</td><td>0 items</td><td>90 kg</td></tr>
+    </table>
+</div>
+</body>
+</html>
