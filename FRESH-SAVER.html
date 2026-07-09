@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Save - Live Platform</title>
+    <style>
+        /* Base Global Styles */
+        body { font-family: Arial, sans-serif; background: #e1e2f9; margin: 0; padding: 0; color: #333333; }
+        .hidden { display: none !important; }
+        
+        /* Home Page Styles */
+        .header { background: #312e7d; padding: 20px; color: red; }
+        .header h1 { margin: 0; display: inline; font-size: 20px; }
+        .nav { float: right; margin-top: 5px; }
+        .nav a { color: red; text-decoration: none; margin-left: 15px; cursor: pointer; }
+        .hero { max-width: 800px; margin: 30px auto; text-align: center; padding: 0 20px; }
+        .container { max-width: 800px; margin: 0 auto; display: table; width: 100%; }
+        .col { display: table-cell; width: 50%; background: peru; padding: 20px; box-sizing: border-box; }
+        .prod-title { color: #2e787d; }
+        .cons-title { color: #2e787d; }
+        .info-box { max-width: 760px; margin: 20px auto; background: burlywood; padding: 15px; text-align: center; font-size: 13px; }
+        .footer { background: #333; color: red; padding: 10px; text-align: center; font-size: 13px; margin-top: 40px; }
+
+        /* Form / Box Layout Layouts */
+        .form-box, .panel, .box { background: beige; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin: 40px auto; }
+        .form-box { max-width: 480px; }
+        .panel { max-width: 700px; }
+        .box { max-width: 280px; text-align: center; }
+
+        /* Registration Form Styles */
+        .group { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+        input[type="text"], input[type="email"], input[type="password"], select { width: 100%; padding: 7px; box-sizing: border-box; }
+        fieldset { border: 1px solid #2e7d32; border-radius: 4px; margin-top: 12px; padding: 12px; }
+        legend { color: #2e7d32; font-weight: bold; }
+        .btn { background: #2e7d32; color: white; border: none; padding: 10px; width: 100%; font-size: 15px; cursor: pointer; margin-top: 10px; font-weight: bold; }
+        
+        /* Dashboard Grid Styles */
+        .grid { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 8px; margin-bottom: 15px; }
+        .card { display: table-cell; background: #f1f8e9; border: 1px solid #c8e6c9; padding: 10px; text-align: center; }
+        .num { font-size: 20px; font-weight: bold; color: #2e7d32; }
+        .lbl { font-size: 10px; color: #555; text-transform: uppercase; font-weight: bold; }
+        h3 { color: #2e7d32; font-size: 14px; margin: 15px 0 5px 0; border-bottom: 1px dashed #ccc; padding-bottom: 3px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 5px; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #f5f5f5; }
+    </style>
+</head>
+<body>
+
+    <div id="homeView">
+        <div class="header">
+            <h1>FRESH SAVE</h1>
+            <div class="nav">
+                <a onclick="switchView('homeView')">Home</a>
+                <a onclick="switchView('registerView')"><b>Join Platform</b></a>
+            </div>
+        </div>
+        <div class="hero">
+            <h2>Fresh Save Website</h2>
+            <p style="color:#555; font-family:Verdana;">A local web application designed to reduce food waste at the community market level.</p>
+        </div>
+        <hr style="width:80%; border:0; border-top:1px solid #ccc;">
+        <div class="container">
+            <div class="col" style="border-right: 10px solid #e8f5e9;">
+                <h3 class="prod-title">For Producers</h3>
+                <p style="font-family:Verdana; font-size:13px;">Producers facing problems with damaged products during the picking process can now sell them at a discount. This is a tool to recover costs on items that would otherwise be thrown away.</p>
+            </div>
+            <div class="col" style="border-left: 10px solid #e8f5e9;">
+                <h3 class="cons-title">For Consumers</h3>
+                <p style="font-family:Verdana; font-size:13px;">Budget-conscious consumers gain access to affordable, fresh nutrition. Users can engage with the platform to solve immediate economic and dietary needs.</p>
+            </div>
+        </div>
+        <div class="info-box">
+            <b>OUR INTEGRATIONS:</b> Google Maps (Location Detection) | Facebook & Instagram (Advertising) | Mobile Money (Transactions)
+        </div>
+        <div class="footer">Computer Engineering - Student ID: 225054717</div>
+    </div>
+
+
+    <div id="registerView" class="hidden" style="padding: 20px;">
+        <div class="form-box">
+            <p style="text-align: right; margin: 0;">
+                <a onclick="switchView('passwordView')" style="color: #2e7d32; font-size: 12px; text-decoration: none; font-weight:bold; cursor:pointer;">Open Admin Panel &rarr;</a>
+            </p>
+            <h2 style="text-align:center; color:#1b5e20; margin-top:0;">User Registration</h2>
+            
+            <form id="registrationForm" onsubmit="handleRegistration(event)">
+                <div class="group">
+                    <label>Register As:</label>
+                    <select name="user_role" id="userRole" onchange="toggleFieldsets()" required>
+                        <option value="consumer">Consumer (Household/Shopper)</option>
+                        <option value="producer">Food Producer (Farmer/Business)</option>
+                    </select>
+                </div>
+
+                <div class="group">
+                    <label>Full Name:</label>
+                    <input type="text" name="fullname" pattern="^[A-Za-z\s]+$" title="Letters and spaces only" required>
+                </div>
+                <div class="group">
+                    <label>Email Address:</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="group">
+                    <label>Phone Number (MoMo):</label>
+                    <input type="text" name="phone" pattern="[0-9]+" title="Numbers only" required>
+                </div>
+                <div class="group">
+                    <label>Gender:</label>
+                    <input type="radio" name="gender" value="male" id="gm" required> <label style="display:inline; font-weight:normal;" for="gm">Male</label> &nbsp;&nbsp;
+                    <input type="radio" name="gender" value="female" id="gf"> <label style="display:inline; font-weight:normal;" for="gf">Female</label>
+                </div>
+                <div class="group">
+                    <label>Primary Market Hub:</label>
+                    <select name="market" required>
+                        <option value="inyange">Inyange</option>
+                        <option value="adma">Adma</option>
+                        <option value="nice">Nice</option>
+                        <option value="stelrwa">Stelrwa</option>
+                        <option value="kigali_meat">Kigali Meat</option>
+                    </select>
+                </div>
+
+                <fieldset id="consumerFields">
+                    <legend>For Consumers Only</legend>
+                    <div class="group"><label>Household Size:</label><input type="text" name="household_size" placeholder="Number of people"></div>
+                    <div class="group"><label>Dietary Preferences:</label><input type="text" name="dietary" placeholder="e.g. Vegetarian"></div>
+                </fieldset>
+
+                <fieldset id="producerFields" class="hidden">
+                    <legend>For Food Producers Only</legend>
+                    <div class="group"><label>Farm / Business Name:</label><input type="text" name="business_name"></div>
+                    <div class="group">
+                        <label>Supply Capacity:</label>
+                        <select name="capacity">
+                            <option value="">-- Select Scale --</option>
+                            <option value="small">Small Scale (Under 50kg/wk)</option>
+                            <option value="medium">Medium Scale (50-200kg/wk)</option>
+                            <option value="large">Large Scale (Over 200kg/wk)</option>
+                        </select>
+                    </div>
+                </fieldset>
+                <button type="submit" class="btn">Register Account</button>
+            </form>
+            <p style="text-align:center; margin-top:15px;"><a onclick="switchView('homeView')" style="color:#2e7d32; font-size:12px; text-decoration:none; font-weight:bold; cursor:pointer;">&larr; Back to Home</a></p>
+        </div>
+    </div>
+
+
+    <div id="passwordView" class="hidden" style="padding: 20px;">
+        <div class="box">
+            <h3 style="color:#1b5e20; margin:0; border:none; padding:0;">Admin Password</h3>
+            <form onsubmit="handlePasswordVerify(event)">
+                <input type="password" id="adminPasswordInput" placeholder="Enter Password" required autocomplete="off">
+                <button type="submit" class="btn">Verify & Enter</button>
+            </form>
+            <p style="margin-top:15px;"><a onclick="switchView('registerView')" style="color:#2e7d32; font-size:12px; text-decoration:none; font-weight:bold; cursor:pointer;">&larr; Cancel</a></p>
+            <small style="color:#999;">Professor Hint: Type <b>ADMIN</b></small>
+        </div>
+    </div>
+
+
+    <div id="dashboardView" class="hidden" style="padding: 20px;">
+        <div class="panel">
+            <a onclick="switchView('registerView')" style="color:#2e7d32; text-decoration:none; font-weight:bold; font-size:13px; cursor:pointer;">&larr; Return to Form</a>
+            <h2 style="color:#1b5e20; margin: 10px 0 2px 0;">Platform Metrics Dashboard</h2>
+            <p style="color:#666; font-size:12px; margin:0 0 15px 0;">System Overview Panel (Live Counter)</p>
+
+            <h3>User Demographics</h3>
+            <div class="grid">
+                <div class="card"><div class="lbl">Total Users</div><div class="num" id="stat-total">0</div></div>
+                <div class="card"><div class="lbl">Males</div><div class="num" id="stat-males">0</div></div>
+                <div class="card"><div class="lbl">Females</div><div class="num" id="stat-females">0</div></div>
+                <div class="card"><div class="lbl">Consumers</div><div class="num" id="stat-consumers">0</div></div>
+                <div class="card"><div class="lbl">Producers</div><div class="num" id="stat-producers">0</div></div>
+            </div>
+
+            <h3>Hub Performance</h3>
+            <table id="hubTable">
+                <thead>
+                    <tr><th>Market Hub</th><th>Active Suppliers (Producers)</th><th>Consumers Registered</th></tr>
+                </thead>
+                <tbody>
+                    <tr data-hub="inyange"><td><b>Inyange</b></td><td class="suppliers">0</td><td class="consumers">0</td></tr>
+                    <tr data-hub="adma"><td><b>Adma</b></td><td class="suppliers">0</td><td class="consumers">0</td></tr>
+                    <tr data-hub="nice"><td><b>Nice</b></td><td class="suppliers">0</td><td class="consumers">0</td></tr>
+                    <tr data-hub="stelrwa"><td><b>Stelrwa</b></td><td class="suppliers">0</td><td class="consumers">0</td></tr>
+                    <tr data-hub="kigali_meat"><td><b>Kigali Meat</b></td><td class="suppliers">0</td><td class="consumers">0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Track states internally starting from clean 0
+        let stats = {
+            total: 0,
+            males: 0,
+            females: 0,
+            consumers: 0,
+            producers: 0
+        };
+
+        // UI Engine - Hide/Show views
+        function switchView(viewId) {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('registerView').classList.add('hidden');
+            document.getElementById('passwordView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.add('hidden');
+            
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        // Toggles visibility of fields based on chosen registration type
+        function toggleFieldsets() {
+            const role = document.getElementById('userRole').value;
+            if (role === 'consumer') {
+                document.getElementById('consumerFields').classList.remove('hidden');
+                document.getElementById('producerFields').classList.add('hidden');
+            } else {
+                document.getElementById('consumerFields').classList.add('hidden');
+                document.getElementById('producerFields').classList.remove('hidden');
+            }
+        }
+
+        // Check Admin Password
+        function handlePasswordVerify(event) {
+            event.preventDefault();
+            const passwordInput = document.getElementById('adminPasswordInput').value;
+            if (passwordInput.toUpperCase() === 'ADMIN') {
+                switchView('dashboardView');
+            } else {
+                alert('Incorrect password! Try: ADMIN');
+            }
+        }
+
+        // Handle Registration Form Data updates
+        function handleRegistration(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            const role = formData.get('user_role');
+            const gender = formData.get('gender');
+            const market = formData.get('market');
+
+            // 1. Update Core Math States
+            stats.total += 1;
+            if (gender === 'male') stats.males += 1;
+            if (gender === 'female') stats.females += 1;
+            
+            if (role === 'producer') {
+                stats.producers += 1;
+            } else {
+                stats.consumers += 1;
+            }
+
+            // 2. Push state updates directly into Dashboard Panel elements
+            document.getElementById('stat-total').innerText = stats.total;
+            document.getElementById('stat-males').innerText = stats.males;
+            document.getElementById('stat-females').innerText = stats.females;
+            document.getElementById('stat-consumers').innerText = stats.consumers;
+            document.getElementById('stat-producers').innerText = stats.producers;
+
+            // 3. Update Specific Hub Performance metrics dynamically
+            if (market) {
+                if (role === 'producer') {
+                    const targetCell = document.querySelector(`#hubTable tbody tr[data-hub="${market}"] .suppliers`);
+                    if (targetCell) targetCell.innerText = parseInt(targetCell.innerText) + 1;
+                } else {
+                    const targetCell = document.querySelector(`#hubTable tbody tr[data-hub="${market}"] .consumers`);
+                    if (targetCell) targetCell.innerText = parseInt(targetCell.innerText) + 1;
+                }
+            }
+
+            // Confirm and Redirect
+            alert('Registration processed! The Admin Panel tracking metrics have been updated.');
+            event.target.reset();
+            toggleFieldsets(); // reset visible field blocks
+            switchView('homeView');
+        }
+    </script>
+</body>
+</html>
