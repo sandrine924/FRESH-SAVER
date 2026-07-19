@@ -4,48 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fresh Save - Live Platform</title>
-    <style>
-        /* Base Global Styles */
-        body { font-family: Arial, sans-serif; background: #e1e2f9; margin: 0; padding: 0; color: #333333; }
-        .hidden { display: none !important; }
-        
-        /* Home Page Styles */
-        .header { background: #312e7d; padding: 20px; color: red; }
-        .header h1 { margin: 0; display: inline; font-size: 20px; }
-        .nav { float: right; margin-top: 5px; }
-        .nav a { color: red; text-decoration: none; margin-left: 15px; cursor: pointer; }
-        .hero { max-width: 800px; margin: 30px auto; text-align: center; padding: 0 20px; }
-        .container { max-width: 800px; margin: 0 auto; display: table; width: 100%; }
-        .col { display: table-cell; width: 50%; background: peru; padding: 20px; box-sizing: border-box; }
-        .prod-title { color: #2e787d; }
-        .cons-title { color: #2e787d; }
-        .info-box { max-width: 760px; margin: 20px auto; background: burlywood; padding: 15px; text-align: center; font-size: 13px; }
-        .footer { background: #333; color: red; padding: 10px; text-align: center; font-size: 13px; margin-top: 40px; }
-
-        /* Form / Box Layout Layouts */
-        .form-box, .panel, .box { background: beige; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin: 40px auto; }
-        .form-box { max-width: 480px; }
-        .panel { max-width: 700px; }
-        .box { max-width: 280px; text-align: center; }
-
-        /* Registration Form Styles */
-        .group { margin-bottom: 12px; }
-        label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
-        input[type="text"], input[type="email"], input[type="password"], select { width: 100%; padding: 7px; box-sizing: border-box; }
-        fieldset { border: 1px solid #2e7d32; border-radius: 4px; margin-top: 12px; padding: 12px; }
-        legend { color: #2e7d32; font-weight: bold; }
-        .btn { background: #2e7d32; color: white; border: none; padding: 10px; width: 100%; font-size: 15px; cursor: pointer; margin-top: 10px; font-weight: bold; }
-        
-        /* Dashboard Grid Styles */
-        .grid { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 8px; margin-bottom: 15px; }
-        .card { display: table-cell; background: #f1f8e9; border: 1px solid #c8e6c9; padding: 10px; text-align: center; }
-        .num { font-size: 20px; font-weight: bold; color: #2e7d32; }
-        .lbl { font-size: 10px; color: #555; text-transform: uppercase; font-weight: bold; }
-        h3 { color: #2e7d32; font-size: 14px; margin: 15px 0 5px 0; border-bottom: 1px dashed #ccc; padding-bottom: 3px; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 5px; }
-        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; }
-        th { background: #f5f5f5; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -75,16 +34,14 @@
         <div class="info-box">
             <b>OUR INTEGRATIONS:</b> Google Maps (Location Detection) | Facebook & Instagram (Advertising) | Mobile Money (Transactions)
         </div>
-        <div class="footer">Computer Engineering - Student ID: 225054717</div>
     </div>
-
 
     <div id="registerView" class="hidden" style="padding: 20px;">
         <div class="form-box">
             <p style="text-align: right; margin: 0;">
                 <a onclick="switchView('passwordView')" style="color: #2e7d32; font-size: 12px; text-decoration: none; font-weight:bold; cursor:pointer;">Open Admin Panel &rarr;</a>
             </p>
-            <h2 style="text-align:center; color:#1b5e20; margin-top:0;">User Registration</h2>
+            <h2 style="text-align:center; color:#5e1b50; margin-top:0;">User Registration</h2>
             
             <form id="registrationForm" onsubmit="handleRegistration(event)">
                 <div class="group">
@@ -151,7 +108,7 @@
 
     <div id="passwordView" class="hidden" style="padding: 20px;">
         <div class="box">
-            <h3 style="color:#1b5e20; margin:0; border:none; padding:0;">Admin Password</h3>
+            <h3 style="color:#501b5e; margin:0; border:none; padding:0;">Admin Password</h3>
             <form onsubmit="handlePasswordVerify(event)">
                 <input type="password" id="adminPasswordInput" placeholder="Enter Password" required autocomplete="off">
                 <button type="submit" class="btn">Verify & Enter</button>
